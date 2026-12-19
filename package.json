@@ -1,0 +1,8 @@
+{
+  "name":"ragscope",
+  "version":"1.0.0",
+  "private":true,
+  "description":"RAG 透视镜 · 浏览器中的中文检索增强生成实验室",
+  "scripts":{"test":"node --test"},
+  "engines":{"node":">=18"}
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RagScope · RAG 透视镜</title>
+<meta name="description" content="用中文文档和交互式图表，逐步观察检索增强生成。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232767ff' d='M16 0L32 9 16 18 0 9ZM0 15 16 24 32 15V22L16 32 0 22Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="library.js"></script><script defer src="engine.js"></script>
+<script defer src="visuals.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="38" height="40" viewBox="0 0 40 42" aria-hidden="true"><defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#5bdfff"/><stop offset=".62" stop-color="#287aff"/><stop offset="1" stop-color="#2147d9"/></linearGradient></defs><path fill="#234ee2" d="M2 24 20 14 38 24v6L20 40 2 30Z"/><path fill="#70baff" d="M2 20 20 10 38 20v3L20 33 2 23Z"/><path fill="url(#brand)" d="M2 11 20 1 38 11v5L20 26 2 16Z"/><path d="m12 11 8-4 8 4-8 4Z" fill="white"/></svg><b>RagScope</b><span>RAG 透视镜</span></div>
+<nav>
+<button id="library" aria-label="文档库"><i data-icon="db"></i><span>文档库</span><small id="libcount"></small></button>
+<button id="guide" aria-label="使用指南"><i data-icon="book"></i><span>使用指南</span></button>
+<button id="theme" aria-label="切换深色模式"></button>
+</nav>
+</div></header>
+<main class="wrap">
+<aside class="card">
+<div class="head"><h2><i data-icon="sliders"></i>实验配置</h2><button class="muted" id="reset"><i data-icon="reset"></i>重置</button></div>
+<div class="settings">
+<div class="row question"><label for="question">提问内容</label><button id="presets" class="link">预置问题<i data-icon="chevron"></i></button></div>
+<textarea id="question" rows="3" maxlength="240" placeholder="输入你的问题…" aria-label="提问内容"></textarea>
+<div id="params">
+<div class="method"><div class="row"><label>向量化方式</label><button class="hint" data-note="0" aria-label="向量化方式说明"><i data-icon="info"></i></button></div>
+<div class="tabs"><button data-mode="tfidf">TF-IDF</button><button data-mode="hash">哈希嵌入</button></div></div>
+<div id="ranges"></div>
+</div>
+<button id="fold" aria-expanded="false"></button>
+<button id="run"></button>
+</div>
+</aside>
+<div class="workspace">
+<section class="card flow">
+<div class="head"><h2><i data-icon="flow"></i>RAG 流程<span id="status" role="status"></span></h2>
+<div class="controls"><label class="speed"><i data-icon="speed"></i><select aria-label="播放速度" id="speed"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select><i data-icon="chevron"></i></label>
+<button aria-label="上一步" title="上一步" id="prev"><i data-icon="prev"></i></button><button aria-label="下一步" title="下一步" id="next"><i data-icon="next"></i></button></div></div>
+<div id="steps"></div>
+</section>
+<section class="card result" id="result"></section>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="head"><h2 id="modalTitle"></h2><button aria-label="关闭" id="close"><i data-icon="close"></i></button></div><div id="modal"></div></dialog>
+<div role="status" id="toast"></div>
+</body>
+</html>
